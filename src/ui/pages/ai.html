@@ -1,0 +1,64 @@
+<!-- Tab: AI 助手（文档解析 · 逻辑推理 · 结果验证） -->
+<section class="tab-panel" id="tab-ai">
+  <div class="ai-wrap">
+    <div class="ai-head">
+      <div>
+        <div class="ai-title">安全 AI 助手</div>
+        <div class="ai-sub">AI 文档解析 → 确定性根因链路 → AI 逻辑推理 → AI 结果验证，全程可回溯到本体证据</div>
+      </div>
+      <div class="ai-head-actions">
+        <label for="aiIncident" class="dim">分析事件:</label>
+        <select id="aiIncident"></select>
+        <button class="btn" id="aiReloadIncidents">刷新</button>
+      </div>
+    </div>
+
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-card-head">
+          <span class="ai-step">1</span>
+          <span>AI 文档解析</span>
+          <span class="dim ai-hint">粘贴法规 / 制度原文，抽取条款、设备与作业</span>
+        </div>
+        <textarea id="aiDocText" class="ai-textarea" spellcheck="false"></textarea>
+        <div class="ai-card-foot">
+          <button class="btn primary" id="aiParse">解析原文</button>
+          <span class="dim" id="aiParseState"></span>
+        </div>
+        <div class="ai-out" id="aiParseOut"><div class="empty-hint">解析结果将显示在这里</div></div>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-card-head">
+          <span class="ai-step">2</span>
+          <span>AI 逻辑推理</span>
+          <span class="dim ai-hint">在确定性根因链路上补充可验证假设</span>
+        </div>
+        <div class="ai-card-body">
+          <p class="dim">读取选中事件的链路节点、规则命中与本体实体，输出带证据引用的根因假设。</p>
+        </div>
+        <div class="ai-card-foot">
+          <button class="btn primary" id="aiReason">生成根因假设</button>
+          <span class="dim" id="aiReasonState"></span>
+        </div>
+        <div class="ai-out" id="aiReasonOut"><div class="empty-hint">尚未生成假设</div></div>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-card-head">
+          <span class="ai-step">3</span>
+          <span>AI 结果验证</span>
+          <span class="dim ai-hint">核对结论与证据一致性</span>
+        </div>
+        <div class="ai-card-body">
+          <p class="dim">对确定性结论与上一步假设做一致性核验，输出 verdict、问题清单与补证建议。</p>
+        </div>
+        <div class="ai-card-foot">
+          <button class="btn primary" id="aiVerify">验证结论</button>
+          <span class="dim" id="aiVerifyState"></span>
+        </div>
+        <div class="ai-out" id="aiVerifyOut"><div class="empty-hint">尚未验证</div></div>
+      </div>
+    </div>
+  </div>
+</section>

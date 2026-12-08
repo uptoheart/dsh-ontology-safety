@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化工安全根因分析</title>
+<style>
+/* @include: css/core.css */
+/* @include: css/safety.css */
+/* @include: css/chain.css */
+/* @include: css/ai.css */
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="logo">🛡</span>
+    <span>化工安全根因分析</span>
+    <span class="version">v1.0</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="suite-bar">
+    <span id="safetySuiteTag" class="dim">数据源：本体套件 chemical-safety-demo</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="safety" class="active">安全应用</button>
+  <button data-tab="ai">AI 助手</button>
+</nav>
+
+<main>
+<!-- @include: pages/safety.html -->
+<!-- @include: pages/ai.html -->
+</main>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* @include: scripts/core.js */
+/* @include: scripts/chain.js */
+/* @include: scripts/safety.js */
+/* @include: scripts/ai.js */
+/* @include: scripts/main.js */
+</script>
+
+</body>
+</html>

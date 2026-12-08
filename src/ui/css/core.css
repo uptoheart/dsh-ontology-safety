@@ -1,0 +1,80 @@
+/* 安全根因工作台：设计令牌与外壳样式（自有实现） */
+:root {
+  --text: #1f2329;
+  --text-dim: #646a73;
+  --border: #e1e4e8;
+  --surface: #f7f8fa;
+  --hover: rgba(15, 23, 42, .06);
+  --card: #ffffff;
+  --accent: #b42318;
+  --accent-weak: #fdecea;
+  --radius: 8px;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --st-covered: #1a7f37;
+  --st-covered-bg: #e8f5ec;
+  --st-partial: #9a6700;
+  --st-partial-bg: #fff8e1;
+  --st-gap: #cf222e;
+  --st-gap-bg: #fdecee;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 16px; border-bottom: 1px solid var(--border);
+  background: var(--surface); flex: none;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.brand .logo { font-size: 16px; }
+.brand .version { font-size: 11px; color: var(--text-dim); font-weight: 400; }
+.spacer { flex: 1; }
+.suite-bar { color: var(--text-dim); font-size: 12px; }
+
+nav.tabs {
+  display: flex; gap: 2px; padding: 0 12px;
+  border-bottom: 1px solid var(--border); background: var(--card); flex: none;
+}
+nav.tabs button {
+  border: none; background: transparent; padding: 9px 14px;
+  font: inherit; color: var(--text-dim); cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+nav.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+main { flex: 1; min-height: 0; position: relative; }
+.tab-panel { display: none; height: 100%; overflow: auto; }
+.tab-panel.active { display: block; }
+
+.btn {
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 6px; padding: 5px 11px; font: inherit; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.06); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(12px);
+  background: rgba(31,35,41,.92); color: #fff; padding: 8px 16px; border-radius: 18px;
+  font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 60;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast.err { background: rgba(190,30,30,.94); }
+#toast.ok { background: rgba(22,120,60,.94); }
+
+.mono { font-family: var(--mono); }
+.dim { color: var(--text-dim); }
+.empty-hint { padding: 28px 16px; text-align: center; color: var(--text-dim); font-size: 12.5px; }

@@ -1,0 +1,7 @@
+# dsh-ontology-safety bundle layer.
+#
+# 依赖 dsh-ontology 底座（套件/本体/图谱服务），提供化工安全应用：
+#   法规库 · 资产台账 · 作业分析 · 安全评级 · 规则评估 · 根因链路（含 AI 推理与验证）。
+- insert:
+    - id: dsh-ontology-safety
+      name: dsh-ontology-safety
